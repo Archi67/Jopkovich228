@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Александра Иванова | Дизайнер портфолио</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FBF9F7;
+            color: #1C1B1A;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 28px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #C28A5E, #A05C3C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2C2A29;
+            transition: color 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #C28A5E;
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hero-content .badge {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #A97954;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #44403C;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #1C1B1A;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary:hover {
+            background: #C28A5E;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #1C1B1A;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-decoration: none;
+            display: inline-block;
+            color: #1C1B1A;
+        }
+
+        .btn-outline:hover {
+            border-color: #C28A5E;
+            color: #C28A5E;
+            transform: translateY(-3px);
+        }
+
+        .hero-avatar {
+            flex: 0.8;
+            min-width: 260px;
+            background-color: #EFE7DF;
+            border-radius: 40% 60% 70% 30% / 40% 50% 50% 60%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hero-avatar img {
+            width: 100%;
+            max-width: 320px;
+            border-radius: 32px;
+            object-fit: cover;
+            filter: grayscale(0.1);
+        }
+
+        /* section titles */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 48px;
+            letter-spacing: -0.01em;
+            border-left: 6px solid #C28A5E;
+            padding-left: 20px;
+        }
+
+        /* Проекты / портфолио */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 36px;
+            margin-bottom: 100px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.03), 0 8px 10px -6px rgba(0,0,0,0.02);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
+        }
+
+        .project-img {
+            background-color: #E7DFD7;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #8B684C;
+            transition: all 0.2s;
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .project-info p {
+            color: #5F5B57;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #F1EBE5;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #9C6E4C;
+        }
+
+        /* about */
+        .about-section {
+            background: #F4EFEA;
+            border-radius: 48px;
+            padding: 64px 48px;
+            margin-bottom: 100px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .about-text {
+            flex: 1.5;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 24px;
+            color: #2E2A27;
+            line-height: 1.5;
+        }
+
+        .skills {
+            flex: 1;
+            background: white;
+            padding: 28px;
+            border-radius: 32px;
+        }
+
+        .skills h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .skill-item {
+            margin-bottom: 16px;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .skill-bar {
+            background: #E4DCD4;
+            height: 6px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            background: #C28A5E;
+            height: 6px;
+            width: 0%;
+            border-radius: 10px;
+        }
+
+        /* контакты + форма */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            margin-bottom: 80px;
+            background: #FFFFFF;
+            border-radius: 48px;
+            padding: 48px 40px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+
+        .contact-details {
+            margin-top: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1rem;
+        }
+
+        .contact-item i {
+            width: 32px;
+            font-size: 1.4rem;
+            color: #C28A5E;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #E2DBD4;
+            border-radius: 28px;
+            font-family: 'Inter', sans-serif;
+            background: #FEFCFA;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #C28A5E;
+            box-shadow: 0 0 0 2px rgba(194,138,94,0.2);
+        }
+
+        button[type="submit"] {
+            background: #1C1B1A;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        button[type="submit"]:hover {
+            background: #C28A5E;
+        }
+
+        .form-message {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0 48px;
+            border-top: 1px solid #EBE3DB;
+            color: #7D6E62;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                padding: 0 24px;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .about-section {
+                padding: 40px 24px;
+            }
+            .contact-wrapper {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 16px;
+                align-items: center;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <div class="logo">A.I. design studio</div>
+        <div class="nav-links">
+            <a href="#portfolio">Портфолио</a>
+            <a href="#about">Обо мне</a>
+            <a href="#contact">Контакты</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">дизайнер • визуал • креатор</span>
+            <h1>Создаю эстетику<br>которая работает</h1>
+            <p>Привет! Я Александра — графический и цифровой дизайнер. Превращаю идеи в визуальные истории, которые вдохновляют и решают задачи бизнеса.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn-primary">Начать проект</a>
+                <a href="#portfolio" class="btn-outline">Смотреть работы</a>
+            </div>
+        </div>
+        <div class="hero-avatar">
+            <!-- абстрактный силуэт-иллюстрация дизайнера -->
+            <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="150" cy="120" r="45" fill="#D6C1B0" stroke="#B28B6E" stroke-width="2"/>
+                <path d="M90 210 Q150 170 210 210" stroke="#B28B6E" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <rect x="125" y="155" width="50" height="35" rx="15" fill="#D6C1B0" stroke="#B28B6E" stroke-width="2"/>
+                <circle cx="135" cy="115" r="4" fill="#5A4436"/>
+                <circle cx="165" cy="115" r="4" fill="#5A4436"/>
+                <path d="M140 132 Q150 142 160 132" stroke="#8B684C" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path d="M180 220 L220 250 L180 240 L150 260 L120 240 L80 250 L120 220" fill="#C7AD97" stroke="#A77A58" stroke-width="2"/>
+                <circle cx="150" cy="78" r="8" fill="#E8C9AF"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Проекты портфолио -->
+    <section id="portfolio">
+        <h2 class="section-title">Избранные проекты</h2>
+        <div class="projects-grid" id="projectsContainer">
+            <!-- проекты будут динамически отрисованы через JS, но для надёжности и семантики наполним фолбек -->
+        </div>
+    </section>
+
+    <!-- Обо мне + скиллы -->
+    <section id="about" class="about-section">
+        <div class="about-text">
+            <h2>Дизайн — это язык, на котором говорят бренды</h2>
+            <p>Я работаю в индустрии более 5 лет, помогая стартапам и креативным агентствам находить визуальную идентичность. Для меня важен каждый пиксель, цветовая психология и user experience. Мои работы отмечены несколькими наградами в области digital-дизайна.</p>
+            <p>В свободное время веду воркшопы по типографике и рисую скетчи. Верю, что хороший дизайн делает мир понятнее и красивее.</p>
+        </div>
+        <div class="skills">
+            <h4>Навыки и софт</h4>
+            <div class="skill-item"><div class="skill-name">Figma / UI/UX</div><div class="skill-bar"><div class="skill-fill" style="width: 95%"></div></div></div>
+            <div class="skill-item"><div class="skill-name">Adobe Illustrator</div><div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div></div>
+            <div class="skill-item"><div class="skill-name">Photoshop / Retouch</div><div class="skill-bar"><div class="skill-fill" style="width: 88%"></div></div></div>
+            <div class="skill-item"><div class="skill-name">After Effects</div><div class="skill-bar"><div class="skill-fill" style="width: 75%"></div></div></div>
+            <div class="skill-item"><div class="skill-name">Брендинг & айдентика</div><div class="skill-bar"><div class="skill-fill" style="width: 92%"></div></div></div>
+        </div>
+    </section>
+
+    <!-- Контакт + форма -->
+    <section id="contact">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Давайте создадим что‑то новое ✨</h3>
+                <p>Есть проект, который требует дизайн-мышления? Напишите мне, и я свяжусь в ближайшее время.</p>
+                <div class="contact-details">
+                    <div class="contact-item"><i class="fas fa-envelope"></i> hello@alexdesign.ru</div>
+                    <div class="contact-item"><i class="fab fa-telegram"></i> @alex_designer</div>
+                    <div class="contact-item"><i class="fab fa-behance"></i> behance.net/alexandra_i</div>
+                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Москва / Берлин — удалённо</div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group"><input type="text" id="name" placeholder="Ваше имя" required></div>
+                    <div class="form-group"><input type="email" id="email" placeholder="Email" required></div>
+                    <div class="form-group"><textarea rows="4" id="message" placeholder="Расскажите о вашей идее..." required></textarea></div>
+                    <button type="submit">Отправить сообщение</button>
+                    <div id="formFeedback" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Александра Иванова — дизайн-портфолио. Все работы вдохновлены реальными проектами.</p>
+    </footer>
+</div>
+
+<script>
+    // ----- Данные портфолио -----
+    const projectsData = [
+        {
+            title: "Брендинг «NORDIC MOOD»",
+            desc: "Полный айдентик для скандинавского бренда свечей. Логотип, упаковка, коллатералы.",
+            tag: "брендинг",
+            icon: "🕯️"
+        },
+        {
+            title: "Сайт кофейни «Кислород»",
+            desc: "UX/UI дизайн для сети кофеен. Минимализм, природные оттенки, удобная навигация",
+            tag: "UI/UX",
+            icon: "☕"
+        },
+        {
+            title: "Журнал «Эстетика форм»",
+            desc: "Дизайн-макет и вёрстка концептуального арт-журнала, типографика и фотография",
+            tag: "печатный дизайн",
+            icon: "📘"
+        },
+        {
+            title: "Визуал кампании «VIVO»",
+            desc: "Рекламные креативы, анимация для соцсетей, digital-арт",
+            tag: "motion / реклама",
+            icon: "🎬"
+        },
+        {
+            title: "Приложение wellness habit",
+            desc: "Full UI-kit, иконки и прототип для мобильного приложения трекера привычек",
+            tag: "мобильный дизайн",
+            icon: "📱"
+        },
+        {
+            title: "Арт-объекты & мерч",
+            desc: "Коллаборация с галереей: серия постеров и дизайн лимитированной одежды",
+            tag: "арт-дирекшн",
+            icon: "🎨"
+        }
+    ];
+
+    const projectsContainer = document.getElementById('projectsContainer');
+    function renderProjects() {
+        if (!projectsContainer) return;
+        projectsContainer.innerHTML = '';
+        projectsData.forEach(project => {
+            const card = document.createElement('div');
+            card.className = 'project-card';
+            card.innerHTML = `
+                <div class="project-img" style="background-color: #F0E5DC;">
+                    <span style="font-size: 4rem;">${project.icon}</span>
+                </div>
+                <div class="project-info">
+                    <h3>${project.title}</h3>
+                    <p>${project.desc}</p>
+                    <span class="project-tag">${project.tag}</span>
+                </div>
+            `;
+            projectsContainer.appendChild(card);
+        });
+    }
+    renderProjects();
+
+    // обработка формы с имитацией отправки
+    const contactForm = document.getElementById('contactForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if(!name || !email || !message) {
+            feedbackDiv.innerHTML = '<span style="color:#D75A4A;">Пожалуйста, заполните все поля.</span>';
+            return;
+        }
+        if(!email.includes('@') || !email.includes('.')) {
+            feedbackDiv.innerHTML = '<span style="color:#D75A4A;">Введите корректный email.</span>';
+            return;
+        }
+
+        // имитация отправки
+        feedbackDiv.innerHTML = '<span style="color:#2C7A4D;">✨ Спасибо, я свяжусь с вами в ближайшее время!</span>';
+        contactForm.reset();
+        setTimeout(() => {
+            feedbackDiv.innerHTML = '';
+        }, 5000);
+    });
+
+    // Плавный скролл для навигационных ссылок
+    document.querySelectorAll('.nav-links a, .btn-primary[href="#contact"], .btn-outline[href="#portfolio"], .btn-primary[href="#contact"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId && targetId.startsWith('#')) {
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+
+    // добавим доп. обработку на кнопку "Начать проект" и "Смотреть работы" внутри hero
+    const startProjectBtn = document.querySelector('.hero .btn-primary');
+    const viewWorksBtn = document.querySelector('.hero .btn-outline');
+    if(startProjectBtn) {
+        startProjectBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const contactSection = document.querySelector('#contact');
+            if(contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+    if(viewWorksBtn) {
+        viewWorksBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const portfolioSection = document.querySelector('#portfolio');
+            if(portfolioSection) portfolioSection.scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+
+    // Дополнительно: анимация заполнения скиллов при загрузке - уже видно, но для красоты
+    const skillFills = document.querySelectorAll('.skill-fill');
+    const animateSkills = () => {
+        skillFills.forEach(fill => {
+            const width = fill.style.width;
+            if(width && width !== '0%') {
+                fill.style.transition = 'width 0.8s ease-out';
+                fill.style.width = width;
+            }
+        });
+    };
+    window.addEventListener('load', () => {
+        animateSkills();
+        // Инициализация небольшая, чтобы бар не был пустым
+    });
+</script>
+</body>
+</html>
